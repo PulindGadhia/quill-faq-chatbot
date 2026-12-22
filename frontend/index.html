@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quill — AI FAQ Assistant</title>
+    <link rel="icon" href="%BASE_URL%quill.svg" />
+    <meta name="description" content="Ask Quill a question or explore your FAQ library in English, Hindi or Gujarati." />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('askora-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-blue-500/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
